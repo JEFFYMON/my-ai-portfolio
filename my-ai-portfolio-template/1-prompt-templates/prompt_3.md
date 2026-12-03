@@ -42,34 +42,26 @@ in the 2017 paper "Attention Is All You Need" by researchers at Google.
 
 ## Failure observed
 ```
-* Unconstrained Baseline ("Before") Failures:** When given the generic prompt (*"Summarize the given text about transformers"*), all four models defaulted to continuous prose paragraphs instead of structured bullet points. Because no tone or technical-depth guardrails were specified, outputs varied in register—ranging from overly conversational overviews (Copilot) to dense, unformatted summaries without clear visual hierarchy.
-* Strict Word-Limit & Formatting Drift ("After"):** Even with explicit constraints, models occasionally risked exceeding the 60-word ceiling or adding unnecessary conversational lead-in text (e.g., *"Here is a formal summary:"*) unless explicitly restricted from including introductory filler.
-* Hallucination / Extrapolation Risk:** Without the negative constraint (*"Do not add facts or citations that are not in the text"*), models tend to pull external knowledge about transformers (such as naming Vaswani et al., BERT, or GPT) rather than staying strictly grounded in the provided passage.
+* Unformatted Baseline Output:** With the weak prompt (*"Summarize the given text about transformers"*), all four tools defaulted to a single prose paragraph instead of structured bullet points.
+* Inconsistent Tone & Technical Depth:** Without explicit tone or vocabulary rules, responses varied in formality—some simplified technical terms while others leaned too conversational.
+* Word-Count & Filler Drift:** Even after adding constraints, models occasionally risked exceeding the strict 60-word cap or adding unnecessary introductory filler (e.g., *"Here is the summary:"*) unless explicitly restricted.
 ```
 ## Change made
 ```
-Change made
 
-* Added Structural & Length Constraints:** Replaced the open-ended *"Summarize the given text"* instruction with explicit output boundaries—specifically requiring **exactly 3 bullet points** and a **maximum of 60 words** to enforce concise, scannable formatting.
-* Enforced Technical Vocabulary Retention:** Added the directive *"Include technical jargons"* so models preserve domain-specific terminology (*multi-head attention*, *tokens*, *word embedding table*, *parallelized computations*) rather than oversimplifying the text.
-* Added Negative Grounding Constraint:** Included *"Do not add facts or citations that are not in the text"* to prevent models from extrapolating outside knowledge (e.g., naming authors or downstream architectures) and keep outputs strictly faithful to the source passage.
-* Specified Register / Tone:** Explicitly defined `TONE : EXPLAIN IN A FORMAL MANNER` and separated the prompt into clear labeled sections (`CONSTRAINTS`, `TONE`, `TEXT`) so all four LLMs followed uniform formatting and stylistic expectations.
+* Added Structural & Length Constraints:** Specified **exactly 3 bullet points** and a **maximum of 60 words** to eliminate unstructured paragraph outputs.
+* Enforced Technical Vocabulary:** Added the instruction *"Include technical jargons"* to retain key terms (*multi-head attention*, *tokens*, *word embedding table*, *parallelized computations*).
+* Added Negative Grounding:** Included *"Do not add facts or citations that are not in the text"* to prevent outside extrapolation or hallucinations.
+* Defined Formal Tone & Structure:** Added `TONE : EXPLAIN IN A FORMAL MANNER` and separated the prompt into clear labeled sections (`CONSTRAINTS`, `TONE`, `TEXT`).
 ```
 ## Result after change
 Improved / No change / Worse
 ```
-## Result after change
-**Improved** — Adding explicit structural constraints (3 bullet points, $\le 60$ words),
-formal tone instructions, technical vocabulary requirements, and negative grounding
-rules resolved the unstructured paragraph
-output from the baseline prompt, bringing all models into consistent, concise, and
-factual alignment with the rubric.
+* Improved** — Adding explicit constraints (exactly 3 bullet points, maximum 60 words), formal tone instructions, technical jargon requirements, and negative grounding resolved the unstructured paragraph outputs and brought all four models into consistent, accurate alignment with the rubric.
 ```
 ## Honest conclusion
 ```
-## Honest conclusion
+Explicit, structured prompting mattered far more than which LLM was used. Across ChatGPT, Gemini, Claude, and Copilot, shifting from a vague instruction to clear constraints (3 bullet points, 60-word cap, formal tone, and negative grounding) immediately fixed unstructured outputs and kept summaries faithful to the source text.
 
-Structured prompting made a far bigger difference than switching between models. Across ChatGPT, Gemini, Claude, and Copilot, moving from a vague instruction to explicit constraints (bullet count, word limit, formal tone, and negative grounding) immediately eliminated unstructured paragraphs and kept outputs focused on the source text.
-
-That said, LLMs are still imperfect at strict quantitative limits—models can occasionally drift past exact word caps or sneak in brief conversational filler unless explicitly told not to. For real-world tasks, a well-structured prompt gets you 90% of the way to a reliable, consistent output, while a quick human check remains essential for enforcing tight word counts and verifying zero hallucination.
+Even with strong prompts, however, models can still slip on strict word counts or add unnecessary conversational filler unless explicitly told not to—meaning structured prompts get you most of the way there, while a quick human check remains essential for tight formatting limits.
 ```
