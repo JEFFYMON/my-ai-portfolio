@@ -1,4 +1,4 @@
-# Prompt 01: <Explain photosynthesis>
+# Prompt 02: <Summarize the given text about transformers>
 
 **Task:** what I wanted the AI to do
 
