@@ -9,7 +9,9 @@ Explain photosynthesis.
 
 ## Improved prompt (after)
 ```
-Act as a biology teacher. Explain photosynthesis in simple language for a student who is struggling with biology. Present the explanation in exactly 5 bullet points, using fewer than 100 words. Include one real-life example. Use a clear, friendly, and easy-to-understand tone suitable for a classroom.
+Act as a biology teacher.
+Explain photosynthesis in simple language for a student who is struggling with biology.
+Present the explanation in exactly 5 bullet points, using fewer than 100 words. Include one real-life example. Use a clear, friendly, and easy-to-understand tone suitable for a classroom.
 ```
 
 ## Scores (1 to 5)
