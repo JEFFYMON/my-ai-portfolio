@@ -1,10 +1,10 @@
-# Prompt 01: <short title>
+# Prompt 01: <Explain photosynthesis>
 
 **Task:** what I wanted the AI to do
 
 ## Weak prompt (before)
 ```
-paste the original prompt here
+Explain photosynthesis
 ```
 
 ## Improved prompt (after)
