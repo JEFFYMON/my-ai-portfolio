@@ -31,18 +31,20 @@ in the 2017 paper "Attention Is All You Need" by researchers at Google.
 ## Scores (1 to 5)
 | Tool | Version | Relevance | Format | Tone | Accuracy |
 |------|---------|-----------|--------|------|----------|
-| ChatGPT | before |  |  |  |  |
-| ChatGPT | after |  |  |  |  |
-| Gemini | before |  |  |  |  |
-| Gemini | after |  |  |  |  |
-| Claude | before |  |  |  |  |
-| Claude | after |  |  |  |  |
-| Copilot | before |  |  |  |  |
-| Copilot | after |  |  |  |  |
+| ChatGPT | before | 4 | 3 | 3 | 4 |
+| ChatGPT | after | 5 | 4 | 5 | 5 |
+| Gemini | before | 5 | 2 | 4 | 5 |
+| Gemini | after | 5 | 4 | 5 | 5 |
+| Claude | before | 4 | 4 | 3 | 4 |
+| Claude | after | 5 | 4 | 5 | 5 |
+| Copilot | before | 5 | 2 | 3 | 5 |
+| Copilot | after | 5 | 5 | 5 | 4 |
 
 ## Failure observed
 ```
-
+* Unconstrained Baseline ("Before") Failures:** When given the generic prompt (*"Summarize the given text about transformers"*), all four models defaulted to continuous prose paragraphs instead of structured bullet points. Because no tone or technical-depth guardrails were specified, outputs varied in register—ranging from overly conversational overviews (Copilot) to dense, unformatted summaries without clear visual hierarchy.
+* Strict Word-Limit & Formatting Drift ("After"):** Even with explicit constraints, models occasionally risked exceeding the 60-word ceiling or adding unnecessary conversational lead-in text (e.g., *"Here is a formal summary:"*) unless explicitly restricted from including introductory filler.
+* Hallucination / Extrapolation Risk:** Without the negative constraint (*"Do not add facts or citations that are not in the text"*), models tend to pull external knowledge about transformers (such as naming Vaswani et al., BERT, or GPT) rather than staying strictly grounded in the provided passage.
 ```
 ## Change made
 ```
